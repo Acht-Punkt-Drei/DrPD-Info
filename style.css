@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f7f9fd;
+  --ink: #12243e;
+  --body: #30445e;
+  --accent: #145da9;
+  --rule: #c9d6e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101928; --ink: #f0f5ff; --body: #c5d3e6; --accent: #94caff; --rule: #364d68; }
+}
+* { box-sizing: border-box }
+body {
+  margin: 0 auto; max-width: 52rem; padding: 0 clamp(1.15rem, 5vw, 3rem);
+  background: var(--bg); color: var(--body); font: 1.075rem/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+header, footer, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.3rem }
+header, footer { padding: 1.25rem 0; justify-content: space-between; font-size: .96rem }
+header { border-bottom: 1px solid var(--rule) }
+footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-bottom: 2rem }
+a { color: var(--accent); text-underline-offset: .21em }
+a:hover { text-decoration-thickness: .14em }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+nav a { font-weight: 560; text-decoration: none; padding: .5rem 0 }
+nav a:hover, [aria-current] { text-decoration: underline; text-underline-offset: .4em }
+.brand { font-weight: 760; font-size: 1.27rem; letter-spacing: -.03em; color: var(--ink); text-decoration: none }
+.brand::before { content: ''; display: inline-block; width: 1.15em; height: .42em; border: .14em solid var(--accent); border-radius: 2rem; margin-right: .55em }
+h1, h2, dt, strong { color: var(--ink) }
+h1 { font-size: clamp(2rem,7.2vw,3.8rem); margin: 0; line-height: 1.12; letter-spacing: -.045em }
+h2 { margin: 2.15rem 0 .65rem; line-height: 1.25; letter-spacing: -.02em; font-size: 1.38rem }
+.kicker, .meta { font-size: .92rem }
+.kicker { margin: 3.2rem 0 .55rem; font-weight: 650; color: var(--accent) }
+.lead { font-size: 1.23rem; color: var(--ink); line-height: 1.55 }
+.meta { border-bottom: 1px solid var(--rule); padding-bottom: 1.5rem }
+.contact { display: inline-block; border-radius: .7rem; background: var(--accent); color: var(--bg); padding: .7rem 1rem; font-weight: 620; max-width: 100% }
+ol { padding-left: 1.45rem }
+li, dd { margin: .25rem 0 1rem }
+li::marker { font-weight: bold; color: var(--accent) }
+dt { font-weight: 670 }
+.skip { position: absolute; top: -5rem; background: var(--bg) }
+.skip:focus { top: .25rem }
